@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pygame
 
+from client.fonts import get_fonts
 from client.game_state import ClientGameState
 from client.input_handler import InputHandler
 from client.network import GameClient
@@ -34,25 +35,6 @@ PHASE_LOBBY = "lobby"
 PHASE_PLAYING = "playing"
 PHASE_SCORING = "scoring"
 PHASE_GAME_OVER = "game_over"
-
-
-def get_fonts() -> dict:
-    for name in ("microsoft yahei", "simhei", "msyh", "simsun", "arial unicode ms", "segoe ui", "arial"):
-        try:
-            return {
-                "small": pygame.font.SysFont(name, 18),
-                "normal": pygame.font.SysFont(name, 24),
-                "large": pygame.font.SysFont(name, 32),
-                "huge": pygame.font.SysFont(name, 48),
-            }
-        except Exception:
-            continue
-    return {
-        "small": pygame.font.Font(None, 18),
-        "normal": pygame.font.Font(None, 24),
-        "large": pygame.font.Font(None, 32),
-        "huge": pygame.font.Font(None, 48),
-    }
 
 
 class ConnectionScreen:

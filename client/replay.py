@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pygame
 
+from client.fonts import get_fonts
 from client.replay_state import ReplaySnapshot, ReplayTimeline
 from client.ui_components import _init_scrap
 
@@ -32,25 +33,6 @@ CARD_H = 102
 CARD_GAP = 8
 
 
-def get_fonts() -> dict:
-    for name in ("microsoft yahei", "simhei", "msyh", "arial unicode ms", "segoe ui", "arial"):
-        try:
-            return {
-                "small": pygame.font.SysFont(name, 18),
-                "normal": pygame.font.SysFont(name, 24),
-                "large": pygame.font.SysFont(name, 32),
-                "huge": pygame.font.SysFont(name, 44),
-            }
-        except Exception:
-            continue
-    return {
-        "small": pygame.font.Font(None, 18),
-        "normal": pygame.font.Font(None, 24),
-        "large": pygame.font.Font(None, 32),
-        "huge": pygame.font.Font(None, 44),
-    }
-
-
 class ReplayViewer:
     def __init__(self, screen: pygame.Surface, record_path: str, resources_dir: str):
         self.screen = screen
@@ -59,7 +41,7 @@ class ReplayViewer:
             raise ValueError("Record has no replayable events")
         self.record_path = record_path
         self.resources_dir = resources_dir
-        self.fonts = get_fonts()
+        self.fonts = get_fonts({"small": 18, "normal": 24, "large": 32, "huge": 44})
         self.index = 0
         self.paused = True
         self.speed = 1.0
